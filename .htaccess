@@ -1,0 +1,31 @@
+# Pranjal's Own Vulnerable Web App - Apache Configuration
+# WARNING: This application is for educational purposes only!
+
+# Enable error display (for educational purposes - NEVER in production)
+php_flag display_errors on
+php_flag display_startup_errors on
+
+# Set default index file
+DirectoryIndex index.php
+
+# Security headers (ironically, for an insecure app)
+# These are commented out to maintain vulnerabilities for educational purposes
+# Header always set X-Content-Type-Options nosniff
+# Header always set X-Frame-Options DENY
+# Header always set X-XSS-Protection "1; mode=block"
+
+# Allow .php files to be executed
+<Files "*.php">
+    Order allow,deny
+    Allow from all
+</Files>
+
+# Prevent access to sensitive files
+<Files "config.php">
+    Order deny,allow
+    Deny from all
+</Files>
+
+# Custom error pages (optional)
+ErrorDocument 404 /index.php
+ErrorDocument 403 /index.php
